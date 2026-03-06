@@ -53,9 +53,11 @@ export default function CopyButton({
   return (
     <button
       type="button"
+      onPointerDown={() => console.debug("CopyButton: pointerdown")}
       onClick={handleCopy}
       aria-label={ariaLabel}
       className="copy-btn relative inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/6 bg-bg-secondary/40 text-text-muted transition"
+      style={{ zIndex: 50 }}
     >
       {copied ? (
         <Check size={16} className="text-accent" aria-hidden />
