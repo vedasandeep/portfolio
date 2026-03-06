@@ -5,7 +5,8 @@ import SectionHeader from "@/components/layout/SectionHeader";
 import FadeIn from "@/components/animations/FadeIn";
 import Magnetic from "@/components/animations/Magnetic";
 import { siteConfig } from "@/data/siteConfig";
-import { Github, Linkedin, Twitter, FileText, Copy, Check } from "lucide-react";
+import { Github, Linkedin, Twitter, FileText } from "lucide-react";
+import CopyButton from "@/components/ui/CopyButton";
 
 const cards = [
   {
@@ -71,28 +72,6 @@ function ContactCard({
 export default function Contact() {
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = async () => {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(siteConfig.email);
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = siteConfig.email;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "absolute";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      }
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Failed to copy:", err);
-    }
-  };
-
   return (
     <section
       id="contact"
@@ -138,22 +117,13 @@ export default function Contact() {
                   </a>
                   {/* Copy button (uses tooltip + accessible aria-live below) */}
                   <div className="relative">
-                    <button
-                      type="button"
-                      onClick={handleCopy}
-                      aria-label="Copy email"
-                      className="copy-btn relative inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/6 bg-bg-secondary/40 text-text-muted transition"
-                    >
-                      {copied ? (
-                        <Check size={16} className="text-accent" aria-hidden />
-                      ) : (
-                        <Copy size={16} aria-hidden />
-                      )}
-
-                      <span className="copy-tooltip" role="status" aria-hidden>
-                        {copied ? "Copied ✓" : "Copy email"}
-                      </span>
-                    </button>
+                    <CopyButton
+                      textToCopy={siteConfig.email}
+                      onCopy={() => {
+                        setCopied(true);
+                        setTimeout(() => setCopied(false), 2000);
+                      }}
+                    />
                   </div>
                 </div>
                 {/* screen reader announcement */}
