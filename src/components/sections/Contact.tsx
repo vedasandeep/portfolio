@@ -116,7 +116,7 @@ export default function Contact() {
                     <span className="absolute bottom-0 left-0 w-0 h-px bg-purple-400 transition-all duration-300 group-hover:w-full" />
                   </a>
                   {/* Copy button (uses tooltip + accessible aria-live below) */}
-                  <div className="relative">
+                  <div className="relative flex items-center">
                     <CopyButton
                       textToCopy={siteConfig.email}
                       onCopy={() => {
@@ -124,6 +124,12 @@ export default function Contact() {
                         setTimeout(() => setCopied(false), 2000);
                       }}
                     />
+                    <span
+                      aria-hidden={!copied}
+                      className={`ml-3 font-mono text-xs text-accent transition-opacity duration-200 ${copied ? "opacity-100" : "opacity-0"}`}
+                    >
+                      Copied ✓
+                    </span>
                   </div>
                 </div>
                 {/* screen reader announcement */}
