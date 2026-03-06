@@ -24,9 +24,11 @@ export default function CopyButton({
   }, []);
 
   async function handleCopy() {
+    console.debug("CopyButton: attempt copy", textToCopy);
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(textToCopy);
+        console.debug("CopyButton: navigator.clipboard.writeText succeeded");
       } else {
         const ta = document.createElement("textarea");
         ta.value = textToCopy;
@@ -40,6 +42,7 @@ export default function CopyButton({
       }
 
       setCopied(true);
+      console.debug("CopyButton: setCopied(true)");
       onCopy?.();
       timeoutRef.current = window.setTimeout(() => setCopied(false), 1800);
     } catch (err) {
