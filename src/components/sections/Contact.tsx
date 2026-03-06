@@ -73,11 +73,23 @@ export default function Contact() {
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(siteConfig.email);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(siteConfig.email);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = siteConfig.email;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "absolute";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      console.error('Failed to copy:', err);
+      console.error("Failed to copy:", err);
     }
   };
 
@@ -124,20 +136,30 @@ export default function Contact() {
                     {siteConfig.email}
                     <span className="absolute bottom-0 left-0 w-0 h-px bg-purple-400 transition-all duration-300 group-hover:w-full" />
                   </a>
-                  <button
-                    type="button"
-                    onClick={handleCopy}
-                    className="opacity-70 transition-opacity duration-200 hover:opacity-100 text-text-muted hover:text-accent cursor-pointer"
-                    aria-label="Copy email"
-                  >
-                    {copied ? <Check size={16} className="text-accent" /> : <Copy size={16} />}
-                  </button>
+                  {/* Copy button (uses tooltip + accessible aria-live below) */}
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      aria-label="Copy email"
+                      className="copy-btn relative inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/6 bg-bg-secondary/40 text-text-muted transition"
+                    >
+                      {copied ? (
+                        <Check size={16} className="text-accent" aria-hidden />
+                      ) : (
+                        <Copy size={16} aria-hidden />
+                      )}
+
+                      <span className="copy-tooltip" role="status" aria-hidden>
+                        {copied ? "Copied ✓" : "Copy email"}
+                      </span>
+                    </button>
+                  </div>
                 </div>
-                {copied && (
-                  <span className="font-mono text-xs text-accent">
-                    Copied ✓
-                  </span>
-                )}
+                {/* screen reader announcement */}
+                <div aria-live="polite" className="sr-only">
+                  {copied ? "Copied" : ""}
+                </div>
               </div>
             </div>
           </FadeIn>

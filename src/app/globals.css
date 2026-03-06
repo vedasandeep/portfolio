@@ -339,6 +339,42 @@ body > footer {
   z-index: 0;
 }
 
+/* Copy button tooltip */
+.copy-btn {
+  position: relative;
+}
+
+.copy-tooltip {
+  position: absolute;
+  top: -36px;
+  right: 0;
+  background: rgba(12, 12, 18, 0.9);
+  color: #EDEDED;
+  padding: 6px 8px;
+  font-size: 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transform: translateY(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s var(--ease-out-expo), transform 0.18s var(--ease-out-expo);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.copy-btn:focus .copy-tooltip,
+.copy-btn:hover .copy-tooltip {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-tooltip {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
 /* Gradient divider line between sections */
 .section-divider {
   width: 100%;
