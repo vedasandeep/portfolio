@@ -15,7 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Veda Sandeep — Software Engineer",
+  title: "Veda Sandeep Dev",
   description:
     "Curiosity, engineered. Software engineer exploring systems, cloud infrastructure, and modern web applications.",
   keywords: [
@@ -33,6 +33,10 @@ export const metadata: Metadata = {
     url: "https://vedasandeep.me",
     siteName: "Veda Sandeep",
     type: "website",
+  },
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
   },
   robots: {
     index: true,

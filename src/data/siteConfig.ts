@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Veda Sandeep",
   firstName: "Veda",
   lastName: "Sandeep",
-  role: "Software Engineer",
+  role: " Software Engineer",
   tagline: "Curiosity, engineered.",
   description:
     "Software engineer exploring systems, cloud infrastructure, and modern web applications.",

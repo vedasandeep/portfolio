@@ -44,7 +44,7 @@ export default function About() {
                   <p className="pl-4">
                     <span className="text-accent">&quot;location&quot;</span>
                     <span className="text-text-muted">: </span>
-                    <span className="text-emerald-400/80">&quot;India&quot;</span>
+                    <span className="text-emerald-400/80">&quot;Hyderabad, India&quot;</span>
                     <span className="text-text-muted">,</span>
                   </p>
                   <p className="pl-4">
@@ -56,7 +56,7 @@ export default function About() {
                   <p className="pl-4">
                     <span className="text-accent">&quot;learning&quot;</span>
                     <span className="text-text-muted">: </span>
-                    <span className="text-emerald-400/80">&quot;Distributed Systems&quot;</span>
+                    <span className="text-emerald-400/80">&quot;System Design&quot;</span>
                     <span className="text-text-muted">,</span>
                   </p>
                   <p className="pl-4">
@@ -72,7 +72,7 @@ export default function About() {
                     <span className="text-text-muted">,</span>
                   </p>
                   <p className="pl-8">
-                    <span className="text-amber-400/80">&quot;Open Source&quot;</span>
+                    <span className="text-amber-400/80">&quot;AI/ML&quot;</span>
                   </p>
                   <p className="pl-4">
                     <span className="text-text-muted">],</span>
@@ -80,7 +80,7 @@ export default function About() {
                   <p className="pl-4">
                     <span className="text-accent">&quot;status&quot;</span>
                     <span className="text-text-muted">: </span>
-                    <span className="text-emerald-400/80">&quot;Always building&quot;</span>
+                    <span className="text-emerald-400/80">&quot;Building & Experimenting&quot;</span>
                     <span className="text-text-muted">,</span>
                   </p>
                   <p className="pl-4">
@@ -107,10 +107,7 @@ export default function About() {
                 </p>
                 <p className="text-lg leading-relaxed text-text-secondary">
                   I like taking things apart to understand how they work, then
-                  putting them back together — better. Whether it&apos;s a web app,
-                  a backend service, or a cloud deployment pipeline, I care about
-                  the craft. Clean abstractions, thoughtful APIs, systems that
-                  don&apos;t break at 3 AM.
+                  putting them back together,better. Whether it's a web app, a backend service, or a cloud deployment pipeline, I care about the craft. Clean abstractions, thoughtful APIs, and systems that stay reliable when they matter
                 </p>
               </div>
 
@@ -120,10 +117,7 @@ export default function About() {
                   What I&apos;m exploring
                 </p>
                 <p className="text-lg leading-relaxed text-text-secondary">
-                  Right now I&apos;m deep into distributed systems, cloud-native
-                  architecture, and the intersection of developer tooling and AI.
-                  When I&apos;m not writing code, I&apos;m reading about system
-                  design patterns or contributing to projects I find interesting.
+                  Right now I'm exploring system design, cloud architecture, and the intersection of developer tooling and AI. Most of my time goes into building projects, experimenting with new ideas, and understanding how modern software systems are designed.
                 </p>
               </div>
 

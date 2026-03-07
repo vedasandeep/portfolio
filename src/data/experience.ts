@@ -8,24 +8,26 @@ export interface ExperienceItem {
 
 export const experience: ExperienceItem[] = [
   {
-    year: "2026",
-    title: "Building Portfolio & Open Source",
-    description:
-      "Designing and building a personal portfolio showcasing engineering projects. Contributing to open-source tools and exploring cloud-native architectures.",
-    type: "project",
-  },
-  {
-    year: "2025",
-    title: "Deep Dive into Full-Stack Development",
-    description:
-      "Expanded skills across the full stack — frontend frameworks, backend APIs, database design, and cloud deployment. Built multiple production-grade projects.",
-    type: "education",
-  },
-  {
-    year: "2024",
-    title: "Started Software Engineering Journey",
-    description:
-      "Began exploring programming, web development, and systems design. Built first projects and developed a passion for clean architecture and modern tooling.",
-    type: "education",
-  },
+  year: "2025",
+  title: "Deep Learning Intern",
+  organization: "Central Institute of Tool Design",
+  description:
+    "Designed and implemented neural network models for image recognition using TensorFlow and Keras. Built data preprocessing and augmentation pipelines and improved model accuracy through hyperparameter tuning.",
+  type: "work",
+},
+{
+  year: "2024",
+  title: "AI Creators Intern",
+  organization: "Swecha Learning",
+  description:
+    "Contributed to an initiative focused on using AI to preserve regional languages. Built responsive web interfaces using React and Node.js and experimented with generative AI tools.",
+  type: "work",
+},
+{
+  year: "2023–Present",
+  title: "Independent Software Development",
+  description:
+    "Building full-stack and AI-driven projects while exploring system design and cloud architectures. Developed applications including AI traffic surveillance systems, backend platforms, and developer productivity tools.",
+  type: "project",
+},
 ];

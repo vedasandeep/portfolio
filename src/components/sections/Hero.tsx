@@ -165,12 +165,11 @@ export default function Hero() {
             className="mt-4 mx-auto max-w-lg text-base leading-relaxed text-text-secondary md:text-lg"
           >
             <p>
-              I build for the web and the cloud — from pixel-perfect
-              interfaces to the infrastructure behind them.
+              I design and build systems that turn ideas into working software.
             </p>
             <p className="mt-3">
-              Always learning. Always shipping.
-              </p>
+              Exploring ideas. Engineering solutions.
+            </p>
             </div>
 
             {/* CTAs */}
