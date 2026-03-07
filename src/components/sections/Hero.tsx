@@ -100,7 +100,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative flex min-h-screen flex-col justify-center"
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden"
       aria-label="Introduction"
     >
       {/* No top padding — navbar is fixed and overlays the hero */}

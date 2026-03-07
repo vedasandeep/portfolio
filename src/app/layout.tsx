@@ -34,10 +34,6 @@ export const metadata: Metadata = {
     siteName: "Veda Sandeep",
     type: "website",
   },
-  icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-  },
   robots: {
     index: true,
     follow: true,

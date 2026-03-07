@@ -5,7 +5,7 @@ import FadeIn from "@/components/animations/FadeIn";
 
 export default function About() {
   return (
-    <section id="about" className="py-32 md:py-40" aria-label="About me">
+    <section id="about" className="py-32 md:py-40 overflow-hidden" aria-label="About me">
       <div className="section-container">
         <FadeIn>
           <SectionHeader number="01" title="about" />
